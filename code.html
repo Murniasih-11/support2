@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>Always Support You</title>
+<!-- Tailwind CSS CDN with forms and container queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            circleGray: '#d9d9d9',
+            brandDark: '#111111'
+          },
+          letterSpacing: {
+            wideNotice: '0.04em'
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: CustomStyles -->
+<style data-purpose="base-layout">
+    /* Ensure clean rendering across iOS and modern mobile devices */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      touch-action: manipulation;
+    }
+  </style>
+<!-- END: CustomStyles -->
+<link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Dancing+Script:wght@600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&amp;family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+  /* Gentle pulsing heartbeat for center button without any positional shift */
+  @keyframes gentlePulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    14% {
+      transform: scale(1.05);
+    }
+    28% {
+      transform: scale(1.01);
+    }
+    42% {
+      transform: scale(1.06);
+    }
+    70% {
+      transform: scale(1);
+    }
+  }
+
+  /* Expanding pulse ripple rings fixed in center */
+  @keyframes rippleRing {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.6;
+    }
+    60% {
+      opacity: 0.3;
+    }
+    100% {
+      transform: scale(1.85);
+      opacity: 0;
+    }
+  }
+
+  /* Breathing glow halo strictly locked in center */
+  @keyframes breathingGlow {
+    0%, 100% {
+      opacity: 0.35;
+      transform: scale(0.95);
+      filter: blur(14px);
+    }
+    50% {
+      opacity: 0.75;
+      transform: scale(1.2);
+      filter: blur(20px);
+    }
+  }
+
+  /* Tactile haptic vibration micro-shake */
+  @keyframes gentleVibrate {
+    0% { transform: scale(0.94) translate(0, 0); }
+    20% { transform: scale(0.94) translate(-1.5px, 1px); }
+    40% { transform: scale(0.94) translate(1.5px, -1px); }
+    60% { transform: scale(0.94) translate(-1px, -1px); }
+    80% { transform: scale(0.94) translate(1px, 1.5px); }
+    100% { transform: scale(0.94) translate(0, 0); }
+  }
+
+  @keyframes buttonRippleWave {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.55);
+      opacity: 0;
+    }
+  }
+
+  .animate-heartbeat {
+    animation: gentlePulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .animate-glow {
+    animation: breathingGlow 2.8s ease-in-out infinite;
+  }
+  .animate-ripple-1 {
+    animation: rippleRing 3s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+  }
+  .animate-ripple-2 {
+    animation: rippleRing 3s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+    animation-delay: 1.5s;
+  }
+
+  /* Tactile active state */
+  .interactive-tap {
+    position: relative;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, opacity 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .interactive-tap:active {
+    transform: scale(0.93) !important;
+  }
+
+  /* Applied during press / haptic feedback */
+  .vibrating {
+    animation: gentleVibrate 0.18s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+  }
+
+  /* Subtle tactile touch ripple */
+  .tactile-ripple {
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 2px solid rgba(244, 122, 143, 0.5);
+    pointer-events: none;
+    animation: buttonRippleWave 0.35s ease-out forwards;
+    z-index: 25;
+  }
+
+  /* Floating upward heart particle animation */
+  @keyframes burstParticle {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+    }
+    18% {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--dx) * 0.35), calc(-50% - 18px)) scale(1.1) rotate(calc(var(--rot) * 0.4));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.85) rotate(var(--rot));
+    }
+  }
+  .burst-heart {
+    position: absolute;
+    pointer-events: none;
+    animation: burstParticle 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 50;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-heartbeat,
+    .animate-glow,
+    .animate-ripple-1,
+    .animate-ripple-2,
+    .burst-heart,
+    .vibrating,
+    .tactile-ripple {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+    <link rel="manifest" href="manifest.json">
+    <script>
+      // Register Service Worker for PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('service-worker.js')
+            .catch(err => console.error('ServiceWorker registration failed:', err));
+        });
+      }
+    </script>
+<body class="bg-gradient-to-b from-[#fef8f5] via-[#fcf1ee] to-[#fae6ec] text-[#1d1b1a] min-h-screen w-full flex flex-col justify-start items-center select-none overflow-hidden m-0 p-0 font-['Plus_Jakarta_Sans',sans-serif]">
+<!-- BEGIN: MainContainer -->
+<main class="w-full max-w-[430px] h-screen flex flex-col items-center relative px-6 select-none overflow-hidden justify-center" data-purpose="mobile-screen-wrapper"><header class="w-full text-center z-20 flex flex-col items-center" data-purpose="top-typography"><h1 class="text-[38px] sm:text-[42px] font-normal tracking-normal text-[#752636] drop-shadow-sm select-none" style="font-family: 'Great Vibes', 'Dancing Script', cursive; line-height: 1.2;">Always Support You!</h1><p class="text-[11px] sm:text-xs tracking-[0.22em] uppercase font-medium text-[#88404d]/75 mt-3 select-none flex items-center justify-center gap-1.5 transition-opacity duration-300"><span>Tap here to feel the love</span><span class="text-[#a23a50] text-sm animate-pulse"><br></span></p></header><section aria-label="Support controls cluster" class="flex items-center justify-center relative z-10 mt-3" data-purpose="geometric-cluster"><div class="relative w-[300px] h-[300px] flex items-center justify-center" id="cluster-frame"><div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center"><div class="w-36 h-36 rounded-full border border-[#f47a8f]/30 animate-ripple-1 absolute"></div><div class="w-36 h-36 rounded-full border border-[#f47a8f]/20 animate-ripple-2 absolute"></div><div class="w-28 h-28 rounded-full bg-[#f47a8f]/35 animate-glow absolute"></div></div><div class="grid grid-cols-3 grid-rows-3 w-full h-full relative z-10"><div class="col-start-2 row-start-1 flex items-center justify-center"><button id="top-btn" aria-label="Top Button" class="support-btn interactive-tap focus:outline-none" type="button"><div class="w-[66px] h-[66px] rounded-full bg-gradient-to-b from-[#ffd9dd] to-[#f79bb0] border-2 border-white/90 shadow-[0_8px_22px_rgba(244,122,143,0.3)] transition-all duration-300"></div></button></div><div class="col-start-1 row-start-2 flex items-center justify-center"><button id="left-btn" aria-label="Left Button" class="support-btn interactive-tap focus:outline-none" type="button"><div class="w-[66px] h-[66px] rounded-full bg-gradient-to-b from-[#ffd9dd] to-[#f79bb0] border-2 border-white/90 shadow-[0_8px_22px_rgba(244,122,143,0.3)] transition-all duration-300"></div></button></div><div class="col-start-2 row-start-2 flex items-center justify-center"><button aria-label="Center Love Button" class="support-btn interactive-tap animate-heartbeat focus:outline-none relative" id="center-love-btn" type="button"><div class="w-[88px] h-[88px] rounded-full bg-gradient-to-tr from-[#993448] via-[#e5677e] to-[#ffb1c0] p-[3px] shadow-[0_14px_32px_rgba(162,58,80,0.4)] transition-all duration-300"><div class="w-full h-full rounded-full bg-gradient-to-b from-[#d85873] to-[#ad3b52] border-2 border-white/80 flex items-center justify-center text-white relative overflow-hidden backdrop-blur-sm shadow-inner"><span class="material-symbols-outlined text-[38px] drop-shadow-md text-white select-none" style="font-variation-settings: 'FILL' 1, 'wght' 400;">favorite</span></div></div></button></div><div class="col-start-3 row-start-2 flex items-center justify-center"><button id="right-btn" aria-label="Right Button" class="support-btn interactive-tap focus:outline-none" type="button"><div class="w-[66px] h-[66px] rounded-full bg-gradient-to-b from-[#ffd9dd] to-[#f79bb0] border-2 border-white/90 shadow-[0_8px_22px_rgba(244,122,143,0.3)] transition-all duration-300"></div></button></div><div class="col-start-2 row-start-3 flex items-center justify-center"><button id="bottom-btn" aria-label="Bottom Button" class="support-btn interactive-tap focus:outline-none" type="button"><div class="w-[66px] h-[66px] rounded-full bg-gradient-to-b from-[#ffd9dd] to-[#f79bb0] border-2 border-white/90 shadow-[0_8px_22px_rgba(244,122,143,0.3)] transition-all duration-300"></div></button></div></div></div></section></main>
+<!-- END: MainContainer -->
+<script>
+  (function() {
+    const container = document.getElementById('cluster-frame');
+    const allButtons = document.querySelectorAll('.support-btn');
+    const heartColors = ['#f47a8f', '#e5677e', '#ff8fa3', '#a23a50', '#f79bb0'];
+
+    // Trigger subtle tactile haptic vibration and ripple effect
+    function triggerTactileFeedback(button) {
+      // 1. Hardware vibration pulse for supporting mobile browsers
+      if (typeof navigator !== 'undefined' && navigator.vibrate) {
+        try {
+          navigator.vibrate(15);
+        } catch (err) {}
+      }
+
+      // 2. Micro-shake tactile animation class
+      button.classList.remove('vibrating');
+      // Force reflow
+      void button.offsetWidth;
+      button.classList.add('vibrating');
+
+      // 3. Subtle tactile expanding ripple
+      const ripple = document.createElement('span');
+      ripple.className = 'tactile-ripple';
+      button.appendChild(ripple);
+
+      setTimeout(() => {
+        button.classList.remove('vibrating');
+      }, 180);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 360);
+    }
+
+    // Spawn floating pink & rose heart particles upward from the pressed button
+    function spawnFloatingHearts(button) {
+      if (!container) return;
+
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = button.getBoundingClientRect();
+      const originX = btnRect.left - containerRect.left + btnRect.width / 2;
+      const originY = btnRect.top - containerRect.top + btnRect.height / 2;
+
+      const particleCount = 7;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'burst-heart material-symbols-outlined drop-shadow-sm select-none';
+        particle.textContent = 'favorite';
+        particle.style.fontVariationSettings = "'FILL' 1";
+        particle.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+
+        const dx = `${(Math.random() - 0.5) * 86}px`;
+        const dy = `${-(65 + Math.random() * 65)}px`;
+        const rot = `${(Math.random() - 0.5) * 44}deg`;
+        const size = `${14 + Math.floor(Math.random() * 11)}px`;
+
+        particle.style.left = `${originX}px`;
+        particle.style.top = `${originY}px`;
+        particle.style.fontSize = size;
+        particle.style.setProperty('--dx', dx);
+        particle.style.setProperty('--dy', dy);
+        particle.style.setProperty('--rot', rot);
+
+        container.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, 1050);
+      }
+    }
+
+    allButtons.forEach(btn => {
+      // Pointerdown for instantaneous tactile response
+      btn.addEventListener('pointerdown', () => {
+        triggerTactileFeedback(btn);
+        spawnFloatingHearts(btn);
+      });
+    });
+  })();
+</script>
+
+
+<script>
+  const audioMap = {
+    'top-btn': new Audio('../ututu makin ganteng deh.m4a.mp4'),
+    'left-btn': new Audio('../kamu gak sendiri kan ada aku.m4a.mp4'),
+    'right-btn': new Audio('../semangat kerjanya.m4a.mp4'),
+    'bottom-btn': new Audio('../semangat kuliahnya.m4a.mp4'),
+    'center-love-btn': new Audio('../i love you.m4a.mp4')
+  };
+  let currentAudio = null;
+  function playAudio(id) {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+    }
+    const audio = audioMap[id];
+    if (audio) {
+      currentAudio = audio;
+      audio.play();
+    }
+  }
+  document.getElementById('top-btn').addEventListener('click', () => playAudio('top-btn'));
+  document.getElementById('left-btn').addEventListener('click', () => playAudio('left-btn'));
+  document.getElementById('right-btn').addEventListener('click', () => playAudio('right-btn'));
+  document.getElementById('bottom-btn').addEventListener('click', () => playAudio('bottom-btn'));
+  document.getElementById('center-love-btn').addEventListener('click', () => playAudio('center-love-btn'));
+</script>
+</body></html>

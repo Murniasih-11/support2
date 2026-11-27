@@ -1,0 +1,16 @@
+{
+  "name": "Always Support You",
+  "short_name": "SupportYou",
+  "description": "Interactive love-support app",
+  "start_url": "./code.html",
+  "display": "standalone",
+  "background_color": "#fef8f5",
+  "theme_color": "#752636",
+  "icons": [
+    {
+      "src": "screen.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
